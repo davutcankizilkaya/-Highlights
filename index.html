@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Davut Can Kızılkaya — Highlights & Arcade</title>
+  <meta name="description" content="Davut Can Kızılkaya - Bilgisayar Mühendisi GitHub Highlights, Modern Giriş Ekranı ve İnteraktif Oyun Salonu" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- Top Navigation -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-dot"></span>
+        <span>DCK<span class="accent">//HIGHLIGHTS</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Ana menü">
+        <a href="#arcade">🎮 Oyun Menüsü</a>
+        <a href="#skills">⚡ Teknolojiler</a>
+        <a href="#projects">🚀 Projeler</a>
+        <a href="#contact">📬 İletişim</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="sound-toggle" class="icon-btn" title="Ses Aç/Kapat" aria-label="Ses Aç/Kapat">🔊</button>
+        <a href="https://github.com/davutcankizilkaya" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">GitHub ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Entrance Section -->
+    <section class="hero">
+      <div class="hero-badge">
+        <span class="pulse-dot"></span>
+        Bilgisayar Mühendisi • Zonguldak, Türkiye
+      </div>
+      <h1 class="hero-title">
+        Merhaba, Ben <span class="gradient-text">Davut Can Kızılkaya</span>
+      </h1>
+      <p class="hero-subtitle">
+        <span id="typewriter"></span><span class="cursor">|</span>
+      </p>
+      <p class="hero-desc">
+        GitHub öne çıkanlar sayfama hoş geldin! Burada projelerimi, kullandığım teknolojileri inceleyebilir ve aşağıdaki
+        <strong>interaktif oyun salonunda</strong> Yılan Oyunu dahil 4 farklı mini oyunu hemen oynayabilirsin.
+      </p>
+      <div class="hero-cta">
+        <a href="#arcade" class="btn btn-primary">🎮 Oyun Salonuna Gir</a>
+        <a href="https://dckbiografi.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-glass">🌐 Portfolyo Sitesi</a>
+        <a href="https://github.com/davutcankizilkaya" target="_blank" rel="noopener noreferrer" class="btn btn-glass">💻 GitHub Profilim</a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-card">
+          <span class="stat-num">4</span>
+          <span class="stat-label">Oynanabilir Oyun</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num">6+</span>
+          <span class="stat-label">Programlama Dili & Araç</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num" id="total-best-score">0</span>
+          <span class="stat-label">Toplam Rekorun</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Arcade Section -->
+    <section id="arcade" class="section arcade-section">
+      <div class="section-header">
+        <span class="section-tag">INTERACTIVE ARCADE</span>
+        <h2>🎮 Ziyaretçi Oyun Menüsü</h2>
+        <p>Bir oyun seç, rekorunu kır! Skorların tarayıcında otomatik olarak kaydedilir.</p>
+      </div>
+
+      <!-- Game Selector Menu -->
+      <div class="game-menu" role="tablist" aria-label="Oyun seçimi">
+        <button class="game-tab active" data-game="snake" role="tab" aria-selected="true">
+          <span class="tab-icon">🐍</span>
+          <div class="tab-info">
+            <strong>Neon Yılan</strong>
+            <small>Klasik Snake</small>
+          </div>
+        </button>
+        <button class="game-tab" data-game="breakout" role="tab" aria-selected="false">
+          <span class="tab-icon">🧱</span>
+          <div class="tab-info">
+            <strong>Tuğla Kırma</strong>
+            <small>Neon Breakout</small>
+          </div>
+        </button>
+        <button class="game-tab" data-game="memory" role="tab" aria-selected="false">
+          <span class="tab-icon">🧠</span>
+          <div class="tab-info">
+            <strong>Hafıza Matrisi</strong>
+            <small>Kart Eşleştirme</small>
+          </div>
+        </button>
+        <button class="game-tab" data-game="reflex" role="tab" aria-selected="false">
+          <span class="tab-icon">⚡</span>
+          <div class="tab-info">
+            <strong>Refleks Arenası</strong>
+            <small>Hız & Hedef Testi</small>
+          </div>
+        </button>
+      </div>
+
+      <!-- Arcade Console -->
+      <div class="arcade-console">
+        <div class="console-hud">
+          <div class="hud-left">
+            <span id="hud-game-name" class="hud-title">🐍 Neon Yılan</span>
+            <span id="hud-controls" class="hud-hint">Yön Tuşları / WASD</span>
+          </div>
+          <div class="hud-metrics">
+            <div class="metric-pill">
+              <span id="metric-1-label">SKOR</span>
+              <strong id="metric-1-val">0</strong>
+            </div>
+            <div class="metric-pill highlight">
+              <span id="metric-2-label">REKOR</span>
+              <strong id="metric-2-val">0</strong>
+            </div>
+            <div class="metric-pill" id="metric-3-wrap" style="display:none;">
+              <span id="metric-3-label">SÜRE</span>
+              <strong id="metric-3-val">0</strong>
+            </div>
+          </div>
+          <div class="hud-actions">
+            <select id="snake-speed" class="speed-select" aria-label="Yılan Hızı">
+              <option value="130">Kolay</option>
+              <option value="95" selected>Normal</option>
+              <option value="65">Hızlı</option>
+            </select>
+            <button id="btn-pause" class="btn btn-sm btn-outline">⏸ Duraklat</button>
+            <button id="btn-restart" class="btn btn-sm btn-primary">↻ Yeniden</button>
+          </div>
+        </div>
+
+        <!-- Stage Container -->
+        <div class="console-stage">
+          <!-- Canvas Stage (Snake & Breakout) -->
+          <div id="canvas-container" class="stage-view active">
+            <canvas id="game-canvas" width="600" height="420"></canvas>
+            <div id="canvas-overlay" class="stage-overlay">
+              <div class="overlay-card">
+                <div class="overlay-emoji" id="overlay-emoji">🐍</div>
+                <h3 id="overlay-title">Neon Yılan</h3>
+                <p id="overlay-desc">Yemleri topla, büyü ve duvarlara ya da kendine çarpmadan en yüksek skoru yap!</p>
+                <button id="overlay-start-btn" class="btn btn-primary">▶ Oyunu Başlat</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Memory Game Stage -->
+          <div id="memory-container" class="stage-view">
+            <div id="memory-grid" class="memory-grid"></div>
+          </div>
+
+          <!-- Reflex Game Stage -->
+          <div id="reflex-container" class="stage-view">
+            <div id="reflex-arena" class="reflex-arena">
+              <div id="reflex-overlay" class="stage-overlay">
+                <div class="overlay-card">
+                  <div class="overlay-emoji">⚡</div>
+                  <h3 id="reflex-title">Refleks Arenası</h3>
+                  <p id="reflex-desc">20 saniye içinde beliren neon hedeflere olabildiğince hızlı tıkla ve kombo yap!</p>
+                  <button id="reflex-start-btn" class="btn btn-primary">▶ Başlat</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile / Touch D-Pad for Snake & Breakout -->
+        <div id="touch-controls" class="touch-controls">
+          <div class="dpad-row">
+            <button class="dpad-btn" data-dir="up" aria-label="Yukarı">▲</button>
+          </div>
+          <div class="dpad-row">
+            <button class="dpad-btn" data-dir="left" aria-label="Sol">◀</button>
+            <button class="dpad-btn" data-dir="down" aria-label="Aşağı">▼</button>
+            <button class="dpad-btn" data-dir="right" aria-label="Sağ">▶</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tech Stack Section -->
+    <section id="skills" class="section">
+      <div class="section-header">
+        <span class="section-tag">TECH STACK</span>
+        <h2>⚡ Diller & Teknolojiler</h2>
+        <p>Projelerimde aktif olarak kullandığım programlama dilleri ve araçlar.</p>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/c/c-original.svg" alt="C" />
+          <span>C</span>
+        </div>
+        <div class="skill-card">
+          <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/cplusplus/cplusplus-original.svg" alt="C++" />
+          <span>C++</span>
+        </div>
+        <div class="skill-card">
+          <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/csharp/csharp-original.svg" alt="C#" />
+          <span>C#</span>
+        </div>
+        <div class="skill-card">
+          <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg" alt="Python" />
+          <span>Python</span>
+        </div>
+        <div class="skill-card">
+          <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/html5/html5-original.svg" alt="HTML5" />
+          <span>HTML5 & Web</span>
+        </div>
+        <div class="skill-card">
+          <img src="https://www.vectorlogo.zone/logos/unity3d/unity3d-icon.svg" alt="Unity" />
+          <span>Unity</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Projects Section -->
+    <section id="projects" class="section">
+      <div class="section-header">
+        <span class="section-tag">FEATURED REPOS</span>
+        <h2>🚀 Öne Çıkan Projelerim</h2>
+        <p>GitHub profilimdeki açık kaynak çalışmalarım ve ders/pratik depolarım.</p>
+      </div>
+      <div class="projects-grid">
+        <a class="project-card" href="https://github.com/davutcankizilkaya/dckbiografi" target="_blank" rel="noopener noreferrer">
+          <div class="project-top">
+            <span class="project-icon">🌐</span>
+            <span class="project-badge">Portfolyo</span>
+          </div>
+          <h3>dckbiografi</h3>
+          <p>Bilgisayar Mühendisi kişisel portfolyo ve özgeçmiş web sitesi.</p>
+          <span class="project-link">Repoyu İncele ↗</span>
+        </a>
+
+        <a class="project-card" href="https://github.com/davutcankizilkaya/NesneDayaliProgramlama" target="_blank" rel="noopener noreferrer">
+          <div class="project-top">
+            <span class="project-icon">🧩</span>
+            <span class="project-badge">OOP</span>
+          </div>
+          <h3>NesneDayaliProgramlama</h3>
+          <p>Nesne tabanlı programlama prensipleri, sınıf yapıları ve uygulamalı örnekler.</p>
+          <span class="project-link">Repoyu İncele ↗</span>
+        </a>
+
+        <a class="project-card" href="https://github.com/davutcankizilkaya/Python_Calisma" target="_blank" rel="noopener noreferrer">
+          <div class="project-top">
+            <span class="project-icon">🐍</span>
+            <span class="project-badge">Python</span>
+          </div>
+          <h3>Python_Calisma</h3>
+          <p>Python algoritmaları, veri yapıları ve pratik çalışma örneklerim.</p>
+          <span class="project-link">Repoyu İncele ↗</span>
+        </a>
+
+        <a class="project-card" href="https://github.com/davutcankizilkaya/Cpp_ornekleri" target="_blank" rel="noopener noreferrer">
+          <div class="project-top">
+            <span class="project-icon">⚙️</span>
+            <span class="project-badge">C++</span>
+          </div>
+          <h3>Cpp_ornekleri</h3>
+          <p>C++ ile temel ve ileri seviye algoritma & sistem programlama örnekleri.</p>
+          <span class="project-link">Repoyu İncele ↗</span>
+        </a>
+
+        <a class="project-card" href="https://github.com/davutcankizilkaya/HTML_ornekler" target="_blank" rel="noopener noreferrer">
+          <div class="project-top">
+            <span class="project-icon">🎨</span>
+            <span class="project-badge">Web</span>
+          </div>
+          <h3>HTML_ornekler</h3>
+          <p>Frontend geliştirme, HTML5 sayfa düzenleri ve web arayüz denemeleri.</p>
+          <span class="project-link">Repoyu İncele ↗</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section contact-section">
+      <div class="contact-card">
+        <span class="section-tag">CONNECT</span>
+        <h2>📬 Benimle İletişime Geç</h2>
+        <p>Yeni projeler, iş birlikleri veya sadece merhaba demek için bana aşağıdaki kanallardan ulaşabilirsin.</p>
+        <div class="social-links">
+          <a href="https://dckbiografi.vercel.app" target="_blank" rel="noopener noreferrer" class="social-btn">🌐 Portfolyo</a>
+          <a href="https://github.com/davutcankizilkaya" target="_blank" rel="noopener noreferrer" class="social-btn">💻 GitHub</a>
+          <a href="https://www.linkedin.com/in/davut-can-kızılkaya-0aa9a6354/" target="_blank" rel="noopener noreferrer" class="social-btn">💼 LinkedIn</a>
+          <a href="https://instagram.com/d.kizilkaya50" target="_blank" rel="noopener noreferrer" class="social-btn">📸 Instagram</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 <strong>Davut Can Kızılkaya</strong> • GitHub Highlights & Interactive Arcade</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
